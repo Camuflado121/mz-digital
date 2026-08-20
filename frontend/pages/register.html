@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar uma conta - MZ Digital</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-brand">
+            <a href="index.html" class="auth-logo">MZ Digital</a>
+            <h1>Começa a sua jornada 🚀</h1>
+            <p>Cria a sua conta e começa a desenvolver as suas competências digitas.</p>
+        </div>
+
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label for="name">Nome completo</label>
+                <input type="text" id="name" placeholder="Digite o seu nome" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="exemplo@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Palavra passe</label>
+                <input type="password" id="password" name="password" placeholder="Digite uma palavra passe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmpassword">Confirmar palavra passe</label>
+                <input type="password" id="confirmPassword" name="confirmpassword" placeholder="Repita a palavra passe" required>
+            </div>
+
+            <p id="registerMessage" class="form-message"></p>
+
+            <button type="submit" class="auth-button"> Criar conta</button>
+
+            <p class="auth-footer"> Já tens uma conta? <a href="login.html">Entrar</a></p>
+        </form>
+    </main>
+    <script src="../js/auth.js"></script>
+    
+</body>
+</html>
