@@ -1,7 +1,7 @@
 const registerForm = document.getElementById("registerForm");
 
 if(registerForm){
-    registerForm.addEventListener("submit", function(event){
+    registerForm.addEventListener("submit", async function(event){
         event.preventDefault();
 
         const name = document.getElementById("name").value;
@@ -15,7 +15,26 @@ if(registerForm){
             message.textContent = "As palavras-passes não coincidem";
             return;
         }
-        message.textContent = `Conta de ${name} prepartada para o registo!`;
+        try{
+            const response = await fetch("http://localhost:3000/api/auth/register", {
+                method: "POST",
+                headers: {
+                    "content-Type":"application/json"
+                },
+                body: JSON.stringify({
+                    name:name,
+                    email:email,
+                    password:password
+                })
+            });
+            const data = await response.json();
+
+            message.textContent = data.message;
+        }catch (error){
+            console.error(error);
+            message.textContent = "Não foi possivel comunicar com o servidor.";
+        }
+        
     });
 }
 
